@@ -102,7 +102,7 @@ const Hero = () => {
                 <div className="text-muted-foreground text-xs md:text-sm">Серверів</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-gradient"><CountUp from={35} to={45} suffix="K+" /></div>
+                <div className="text-2xl md:text-3xl font-bold text-gradient"><CountUp from={35} to={50} suffix="K+" /></div>
                 <div className="text-muted-foreground text-xs md:text-sm">Користувачів</div>
               </div>
               <div className="text-center">
