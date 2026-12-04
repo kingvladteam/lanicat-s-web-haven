@@ -1,1 +1,3 @@
 project_id = "ccdyosbpkazovaxomiga"
+[functions.rankcard]
+verify_jwt = false

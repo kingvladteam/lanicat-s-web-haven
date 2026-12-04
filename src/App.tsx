@@ -14,6 +14,7 @@ import Add from "./pages/Add";
 import NotFound from "./pages/NotFound";
 import Documentation from "./pages/Documentation";
 import EmbedBuilder from "./pages/EmbedBuilder";
+import RankCard from "./pages/RankCard";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,7 @@ const App = () => (
           <Route path="/add" element={<Add />} />
           <Route path="/documentation" element={<Documentation />} />
           <Route path="/embed" element={<EmbedBuilder />} />
+          <Route path="/rank/rankcard" element={<RankCard />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
