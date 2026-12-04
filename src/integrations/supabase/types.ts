@@ -27,6 +27,7 @@ export type Database = {
           updated_at: string | null
           usage: string | null
         }
+        ComputedFields: never
         Insert: {
           arguments?: Json | null
           created_at?: string | null
@@ -74,6 +75,7 @@ export type Database = {
           slug: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           description?: string | null
@@ -112,6 +114,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           discord_avatar?: string | null
@@ -142,6 +145,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
