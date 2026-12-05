@@ -3,6 +3,7 @@ import { ImageResponse } from "https://deno.land/x/og_edge@0.0.6/mod.ts";
 
 import { corsHeaders as cors } from "npm:@supabase/supabase-js@2/cors";
 import { safeText as text, shortenText, firstGrapheme } from "./text.ts";
+import { CARD_FONT_FAMILY, loadFonts } from "./fonts.ts";
 
 const WIDTH = 1200;
 const HEIGHT = 420;
@@ -15,24 +16,6 @@ const theme = {
 const GOLD = theme.gold;
 // Only Discord CDNs may be fetched (SSRF protection)
 const ALLOWED_HOSTS = new Set(["cdn.discordapp.com", "media.discordapp.net", "images-ext-1.discordapp.net"]);
-
-let fontsPromise: Promise<{ name: string; data: ArrayBuffer; weight: 400 | 700 | 800; style: "normal" }[]> | null = null;
-const loadFonts = () => {
-  if (!fontsPromise) {
-    const base = "https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5.2.6/files";
-    const list: [string, 400 | 700 | 800][] = [
-      ["latin-400", 400], ["cyrillic-400", 400], ["latin-700", 700], ["cyrillic-700", 700], ["latin-800", 800], ["cyrillic-800", 800],
-    ];
-    fontsPromise = Promise.all(list.map(async ([f, w]) => {
-      const r = await fetch(`${base}/montserrat-${f}-normal.woff`);
-      if (!r.ok) throw new Error("font " + f);
-      const data = await r.arrayBuffer();
-      if (new TextDecoder().decode(data.slice(0, 4)) !== "wOFF") throw new Error("Invalid font " + f);
-      return { name: "Montserrat", data, weight: w, style: "normal" as const };
-    })).catch((e) => { fontsPromise = null; throw e; });
-  }
-  return fontsPromise;
-};
 
 const num = (v: string | null, fallback = 0) => {
   const n = Number(v);
@@ -94,7 +77,7 @@ Deno.serve(async (req) => {
     const [fonts, avatar] = await Promise.all([loadFonts(), loadAvatar(q.get("avatar"))]);
 
     const card = (
-      <div style={{ width: WIDTH, height: HEIGHT, display: "flex", fontFamily: "Montserrat", background: theme.background, padding: 22 }}>
+      <div style={{ width: WIDTH, height: HEIGHT, display: "flex", fontFamily: CARD_FONT_FAMILY, background: theme.background, padding: 22 }}>
         <div style={{ flex: 1, display: "flex", position: "relative", borderRadius: 32, overflow: "hidden",
           background: theme.surface, border: `2px solid ${theme.border}` }}>
           <div style={{ position: "absolute", left: 0, top: 0, width: 8, height: 376, background: GOLD, display: "flex" }} />
